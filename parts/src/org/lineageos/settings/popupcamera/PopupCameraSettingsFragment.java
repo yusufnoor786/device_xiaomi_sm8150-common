@@ -17,9 +17,11 @@
 package org.lineageos.settings.popupcamera;
 
 import android.os.Bundle;
+import android.provider.Settings;
 
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
@@ -28,13 +30,27 @@ import org.lineageos.settings.R;
 public class PopupCameraSettingsFragment
         extends SettingsBasePreferenceFragment implements OnPreferenceChangeListener {
 
+    private SwitchPreferenceCompat mAlwaysCameraSwitch;
+    public static final String KEY_ALWAYS_CAMERA_DIALOG = "always_on_camera_dialog";
+
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.popup_settings, rootKey);
+
+        mAlwaysCameraSwitch = (SwitchPreferenceCompat) findPreference(KEY_ALWAYS_CAMERA_DIALOG);
+        boolean enabled = Settings.System.getInt(getContext().getContentResolver(),KEY_ALWAYS_CAMERA_DIALOG, 0) == 1;
+        mAlwaysCameraSwitch.setChecked(enabled);
+        mAlwaysCameraSwitch.setOnPreferenceChangeListener(this);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        return false;
+        if (preference == mAlwaysCameraSwitch) {
+            boolean enabled = (Boolean) newValue;
+            Settings.System.putInt(getContext().getContentResolver(),
+                KEY_ALWAYS_CAMERA_DIALOG,
+                enabled ? 1 : 0);
+        }
+        return true;
     }
 }
