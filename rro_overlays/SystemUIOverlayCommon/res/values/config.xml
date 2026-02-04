@@ -30,5 +30,5 @@
     <integer name="config_showUsbPortAlarm">1</integer>
 
     <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
-    <integer name="config_keyguardMaxRefreshRate">60</integer>
+    <integer name="config_keyguardMaxRefreshRate">102</integer>
 </resources>
